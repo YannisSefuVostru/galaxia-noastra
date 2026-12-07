@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaxia noastră</title>
+<!-- Iconița din tab (și de pe ecranul telefonului) -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Previzualizarea când trimiți linkul (WhatsApp, Instagram etc.).
+     La hosting, og:image trebuie să devină adresa completă, ex. https://NUME.github.io/galaxia/preview.jpg -->
+<meta name="description" content="Un an. O galaxie întreagă de amintiri.">
+<meta property="og:title" content="Galaxia noastră">
+<meta property="og:description" content="Un an. O galaxie întreagă de amintiri.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04030a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Spune browserului de unde să ia biblioteca Three.js (motorul 3D) -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+<div id="labels" class="hidden"></div>
+
+<div id="intro">
+  <div>
+    <h1 id="introTitle"></h1>
+    <p id="introSub"></p>
+    <button id="enter">Intră în galaxie</button>
+    <button id="fsIntro" class="fs-intro"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Ecran complet</button>
+  </div>
+</div>
+
+<div id="topbar" class="hud off">
+  <button class="pill" id="back">← Înapoi la galaxie</button>
+  <button class="pill off" id="reopen">Deschide</button>
+</div>
+<div id="counter" class="hud off"></div>
+<div id="planetInfo" class="hud off"></div>
+<div id="eggMsg" aria-live="polite"></div>
+<div id="anivMsg" aria-live="polite"></div>
+<button id="fsBtn" class="hud pill off" aria-label="Ecran complet" title="Ecran complet"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<div id="hint" class="hud off">Trage ca să rotești · Scroll / ciupește pentru zoom · Apasă pe o stea</div>
+
+<aside id="panel" aria-live="polite"><button class="close" id="closePanel" aria-label="Închide">×</button><div id="panelBody"></div></aside>
+<div id="lightbox" class="off"></div>
+
+<!-- Ecranul de încărcare și mesajele de eroare (funcționează chiar dacă restul nu s-a încărcat) -->
+<div id="loading"><div class="spin"></div><p>Se încarcă galaxia…</p></div>
+<div id="fatal" class="off"><div><h2></h2><p></p><button class="pill" id="reload">Reîncarcă pagina</button></div></div>
+<script>
+  (function(){
+    var MSG = {
+      webgl: ['Dispozitivul nu poate afișa galaxia', 'Browserul tău nu are grafică 3D (WebGL) activată. Încearcă din Chrome, Safari sau Firefox actualizat.'],
+      load:  ['Galaxia nu s-a putut încărca', 'Verifică conexiunea la internet și reîncarcă pagina.'],
+      lost:  ['Grafica s-a oprit pentru o clipă', 'Se reia singură în câteva secunde; dacă nu, reîncarcă pagina.']
+    };
+    var started = false;
+    document.getElementById('reload').addEventListener('click', function(){ location.reload(); });
+    window.__galaxieReady = function(){ started = true; var l = document.getElementById('loading'); l.style.opacity = 0; setTimeout(function(){ l.remove(); }, 900); };
+    window.__galaxieFatal = function(kind){
+      var f = document.getElementById('fatal');
+      if (!kind){ f.classList.add('off'); return; }
+      f.querySelector('h2').textContent = MSG[kind][0]; f.querySelector('p').textContent = MSG[kind][1];
+      f.classList.remove('off');
+      var l = document.getElementById('loading'); if (l) l.remove();
+    };
+    // 1) are dispozitivul WebGL?
+    var c = document.createElement('canvas');
+    if (!(c.getContext('webgl2') || c.getContext('webgl'))){ window.__galaxieFatal('webgl'); return; }
+    // 2) dacă în 20 de secunde nu a pornit (ex. biblioteca 3D nu s-a descărcat), spunem asta
+    setTimeout(function(){ if (!started) window.__galaxieFatal('load'); }, 20000);
+    window.addEventListener('error', function(e){ if (!started && /three|module|import/i.test(String(e.message || ''))) window.__galaxieFatal('load'); });
+  })();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

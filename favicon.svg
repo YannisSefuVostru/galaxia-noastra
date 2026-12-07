@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Iconița site-ului: o steluță auriu-roz pe cerul închis al galaxiei -->
+  <defs>
+    <radialGradient id="cer" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#2a1640"/>
+      <stop offset="1" stop-color="#07050f"/>
+    </radialGradient>
+    <linearGradient id="stea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb36b"/>
+      <stop offset="1" stop-color="#ff5fa8"/>
+    </linearGradient>
+    <radialGradient id="halou" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff8fc7" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff8fc7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#cer)"/>
+  <circle cx="32" cy="32" r="22" fill="url(#halou)"/>
+  <path d="M32 9 C34 26 38 30 55 32 C38 34 34 38 32 55 C30 38 26 34 9 32 C26 30 30 26 32 9 Z" fill="url(#stea)"/>
+  <circle cx="32" cy="32" r="3.2" fill="#fff6ee"/>
+  <circle cx="49" cy="15" r="1.4" fill="#fff" opacity=".8"/>
+  <circle cx="15" cy="48" r="1" fill="#fff" opacity=".6"/>
+</svg>
