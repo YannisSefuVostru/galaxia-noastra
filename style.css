@@ -1,0 +1,220 @@
+/* Stilurile site-ului „Galaxia noastră" */
+:root{
+  --bg:#04030a; --ink:#f4ecff; --muted:#a99fc6; --accent:#ff8fc7;
+  --panel:rgba(12,9,28,.82); --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#scene{position:fixed;inset:0;display:block;touch-action:none}
+
+/* ---------- Etichetele sistemelor solare ---------- */
+#labels{position:fixed;inset:0;pointer-events:none;transition:opacity .6s}
+#labels.hidden{opacity:0}
+#labels.hidden .label{pointer-events:none}
+.label{position:absolute;left:0;top:0;pointer-events:auto;background:none;border:0;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:7px;will-change:transform}
+.label .ring{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--c);
+  box-shadow:0 0 14px var(--c), inset 0 0 8px var(--c);animation:pulse 2.6s ease-in-out infinite}
+.label .name{font:500 11px/1 Inter;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+  padding:6px 10px;border-radius:99px;background:rgba(8,5,20,.55);backdrop-filter:blur(6px);
+  border:1px solid var(--line);opacity:.82;transition:opacity .25s, transform .25s}
+.label:hover .name,.label.hot .name{opacity:1;transform:translateY(2px)}
+.label:hover .ring,.label.hot .ring{animation-duration:1s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.35);opacity:.45}}
+
+/* ---------- Numele de lângă găurile negre ---------- */
+.bhname{position:fixed;left:0;top:0;z-index:4;pointer-events:none;white-space:nowrap;
+  font:italic 400 clamp(36px,5vw,64px)/1 'Cormorant Garamond',serif;color:#fffaf2;letter-spacing:.02em;
+  text-shadow:0 0 18px var(--c),0 0 46px var(--c);opacity:0;transition:opacity 1.1s ease, filter 1.1s ease;filter:blur(6px)}
+.bhname.show{opacity:1;filter:none}
+.bhname:not(.show){transition-delay:0s!important;transition-duration:.5s}
+
+/* ---------- HUD ---------- */
+.hud{position:fixed;z-index:5;transition:opacity .6s}
+#counter{top:22px;right:26px;text-align:right;font:300 12px/1.5 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#counter b{display:block;font:400 30px/1.1 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+#hint{bottom:22px;left:50%;transform:translateX(-50%);font:300 12px Inter;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+#topbar{top:20px;left:22px;display:flex;gap:10px}
+.pill{background:rgba(10,7,24,.6);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;
+  padding:10px 16px;font-size:13px;cursor:pointer;transition:background .2s, opacity .4s}
+.pill:hover{background:rgba(40,28,80,.7)}
+.off{opacity:0!important;pointer-events:none!important}
+
+/* fișa care apare când urmărești o planetă */
+#planetInfo{left:22px;bottom:22px;max-width:320px;padding:14px 18px;border-radius:16px;background:rgba(10,7,24,.62);
+  backdrop-filter:blur(10px);border:1px solid var(--line);font:300 13px/1.5 Inter;color:#d7cdea}
+#planetInfo b{display:block;font:400 22px/1.2 'Cormorant Garamond',serif;color:var(--ink);margin-bottom:4px}
+
+/* ---------- Încărcare și erori ---------- */
+#loading,#fatal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;align-content:center;gap:18px;
+  background:var(--bg);text-align:center;transition:opacity .9s}
+#loading p{font:300 13px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+#loading .spin{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.12);border-top-color:var(--accent);
+  animation:spin 1.1s linear infinite;box-shadow:0 0 24px rgba(255,143,199,.25)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fatal h2{font:400 36px/1.1 'Cormorant Garamond',serif;margin-bottom:10px}
+#fatal p{font:300 15px/1.6 Inter;color:var(--muted);max-width:420px;margin:0 auto 22px;padding:0 20px}
+
+/* aniversarea: contorul cu gradient portocaliu-roz care curge de la stânga la dreapta */
+#counter b.aniv{background:linear-gradient(90deg,#ff8a3d,#ff5fa8,#ffb36b,#ff5fa8,#ff8a3d);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:anivFlow 3s linear infinite;
+  filter:drop-shadow(0 0 10px rgba(255,120,120,.45))}
+@keyframes anivFlow{from{background-position:0% 50%}to{background-position:200% 50%}}
+/* mesajul mare de aniversare */
+#anivMsg{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:0 6vw;text-align:center;cursor:pointer;
+  font:italic 600 clamp(40px,6.5vw,96px)/1.12 'Cormorant Garamond',serif;letter-spacing:.01em;
+  background:radial-gradient(ellipse at center, rgba(4,3,10,.55), rgba(4,3,10,0) 70%);
+  opacity:0;pointer-events:none;transition:opacity 1.4s ease}
+#anivMsg.show{opacity:1;pointer-events:auto}
+#anivMsg span{background:linear-gradient(90deg,#ff8a3d,#ff5fa8,#ffb36b,#ff5fa8,#ff8a3d);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:anivFlow 3s linear infinite;
+  filter:drop-shadow(0 0 18px rgba(255,110,140,.5));transform:scale(.94);transition:transform 1.4s ease}
+#anivMsg.show span{transform:none}
+
+/* mesajul ascuns (easter egg) */
+#eggMsg{position:fixed;left:50%;top:16%;z-index:6;transform:translateX(-50%);pointer-events:none;white-space:nowrap;
+  font:italic 400 clamp(46px,7vw,84px)/1 'Cormorant Garamond',serif;color:#ffe3ef;
+  text-shadow:0 0 18px #ff8fc7,0 0 48px #ff5fa8;opacity:0;filter:blur(8px);transition:opacity 1.2s ease, filter 1.2s ease}
+#eggMsg.show{opacity:1;filter:none;animation:eggBeat 1.6s ease-in-out .6s infinite}
+@keyframes eggBeat{0%,30%,100%{transform:translateX(-50%) scale(1)}15%{transform:translateX(-50%) scale(1.06)}45%{transform:translateX(-50%) scale(1.04)}}
+
+/* butoanele de ecran complet */
+.fs-intro{display:flex;align-items:center;gap:8px;margin:22px auto 0;background:none;border:0;cursor:pointer;
+  color:var(--muted);font:400 11px Inter;letter-spacing:.18em;text-transform:uppercase;transition:color .25s}
+.fs-intro:hover{color:var(--ink)}
+#fsBtn{right:22px;bottom:18px;width:40px;height:40px;padding:0;display:grid;place-items:center}
+
+/* ---------- Ecranul de început ---------- */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(ellipse at center, rgba(4,3,10,.35), rgba(4,3,10,.92) 70%);transition:opacity 1.4s}
+#intro h1{font:400 clamp(44px,8vw,96px)/1 'Cormorant Garamond',serif;letter-spacing:-.01em}
+#intro h1 em{color:var(--accent)}
+/* subtitlul: auriu cald (contrastează cu stelele roz-violet) + umbră închisă în jurul literelor */
+#intro p{margin:18px 0 38px;font:400 clamp(14px,1.6vw,18px)/1.6 Inter;color:#ffdca8;letter-spacing:.06em;
+  text-shadow:0 0 10px rgba(4,3,10,.95), 0 0 22px rgba(4,3,10,.85), 0 1px 2px #000}
+#enter{background:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:15px 34px;
+  font:400 13px Inter;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+#enter:hover{background:#fff;color:#0a0618;box-shadow:0 0 40px rgba(255,143,199,.5)}
+
+/* ---------- Panoul cu subpagina ---------- */
+#panel{position:fixed;top:0;right:0;z-index:10;height:100%;width:min(580px,100vw);background:var(--panel);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-left:1px solid var(--line);
+  transform:translateX(105%);transition:transform .8s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:74px 44px 70px}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;
+  background:none;border:1px solid var(--line);cursor:pointer;font-size:18px}
+#panel .close:hover{background:rgba(255,255,255,.08)}
+.kicker{font:500 11px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--c,var(--accent))}
+.ptitle{font:400 44px/1.05 'Cormorant Garamond',serif;margin:12px 0 26px}
+.prose p{font:300 16px/1.8 Inter;color:#ddd3f0;margin-bottom:16px}
+
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line);background:#120d26}
+.photo:nth-child(3n+1){grid-column:span 2;aspect-ratio:16/10}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.photo:hover img{transform:scale(1.04)}
+.photo .ph{width:100%;height:100%;display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  background:radial-gradient(circle at 30% 30%, hsla(var(--h),80%,65%,.55), transparent 60%), radial-gradient(circle at 75% 80%, hsla(calc(var(--h) + 60),80%,55%,.45), transparent 55%), #140e2a}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+
+.timeline{position:relative;padding-left:28px}
+.timeline:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--c),transparent)}
+.moment{position:relative;margin-bottom:30px}
+.moment:before{content:"";position:absolute;left:-27px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.moment .d{font:500 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.moment h3{font:600 22px 'Cormorant Garamond',serif;margin:4px 0 6px}
+.moment p{font:300 15px/1.7 Inter;color:#d7cdea}
+
+.letter{background:linear-gradient(#fbf5ea,#f3e9d6);color:#2b2033;border-radius:6px;padding:44px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);font:400 21px/1.65 'Cormorant Garamond',serif;transform:rotate(-.6deg)}
+.letter p{margin-bottom:14px}
+.letter .sig{margin-top:26px;text-align:right;font-style:italic;font-size:24px}
+
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reason{aspect-ratio:1;perspective:700px;background:none;border:0;cursor:pointer}
+.reason .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.reason.flip .in{transform:rotateY(180deg)}
+.reason .f,.reason .b{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;padding:10px;backface-visibility:hidden;border:1px solid var(--line)}
+.reason .f{background:radial-gradient(circle,rgba(201,162,255,.22),rgba(20,14,40,.9));font:400 28px 'Cormorant Garamond',serif}
+.reason .f small{display:block;font:300 10px Inter;letter-spacing:.2em;color:var(--muted)}
+.reason .b{transform:rotateY(180deg);background:#1d1538;font:400 13px/1.45 Inter;text-align:center}
+/* galeria: cartonașe-poză care se întorc */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{aspect-ratio:3/4;perspective:900px;background:none;border:0;padding:0;cursor:pointer}
+.pcard.lat{grid-column:1 / -1;aspect-ratio:4/3}
+.pcard .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.pcard.flip .in{transform:rotateY(180deg)}
+.pcard .f,.pcard .b{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1px solid var(--line)}
+.pcard .f{background:#120d26;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pcard .f img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.pcard:hover .f img{transform:scale(1.04)}
+.pcard .f .ph{width:100%;height:100%;display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  background:radial-gradient(circle at 30% 30%, hsla(var(--h),80%,65%,.55), transparent 60%), #140e2a}
+.pcard .b{transform:rotateY(180deg);display:flex;flex-direction:column;padding:18px;overflow-y:auto;text-align:center;
+  background:radial-gradient(circle at 50% 30%, rgba(255,143,199,.22), transparent 70%), #1d1538;
+  font:italic 400 19px/1.4 'Cormorant Garamond',serif;color:#f4ecff}
+.pcard .b span{margin:auto 0}   /* centrat, dar la text lung se poate derula de la început */
+.pcard.lat .b{font-size:22px;padding:28px}
+@media (max-width:700px){ .pcard .b{font-size:15px;padding:12px} }
+
+/* ultimul motiv: card lat, pe tot rândul, mai strălucitor */
+.reason.final{grid-column:1 / -1;aspect-ratio:auto;height:120px}
+.reason.final .f{background:radial-gradient(circle,rgba(255,143,199,.3),rgba(20,14,40,.9));box-shadow:0 0 28px rgba(255,143,199,.25);font-size:34px;color:#ffd6ec}
+.reason.final .b{font:italic 400 30px/1.2 'Cormorant Garamond',serif;letter-spacing:.04em;color:#ffe3ef;
+  background:radial-gradient(circle,#4a1d45,#1d1538);text-shadow:0 0 14px #ff8fc7}
+
+.wishes{list-style:none}
+.wishes li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font:300 16px/1.6 Inter}
+.wishes li:before{content:"✦";color:var(--c)}
+
+/* ---------- Rebus ---------- */
+.rebus-help{font:300 14px/1.6 Inter;color:var(--muted);margin:-12px 0 22px}
+.rgrid{--cs:min(42px, calc((min(580px, 100vw) - 100px - var(--w)*5px) / (var(--w) + 0.7)));display:grid;gap:5px;
+  grid-template-columns:calc(var(--cs)*0.7) repeat(var(--w), var(--cs));justify-content:center;margin-bottom:26px}
+.rnum{display:grid;place-items:center;font:500 11px Inter;color:var(--muted);transition:color .3s}
+.rrow-active.rnum{color:var(--c)}
+.rcell{width:var(--cs);height:var(--cs);border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+  color:var(--ink);text-align:center;font:600 calc(var(--cs)*0.45) Inter;text-transform:uppercase;caret-color:var(--c);
+  outline:none;padding:0;transition:background .3s, border-color .3s, box-shadow .3s, transform .3s}
+.rcell:focus{border-color:var(--c);background:rgba(255,255,255,.09)}
+.rcell.inrow{background:rgba(255,255,255,.07)}
+.rcell.key{border:1.5px solid color-mix(in srgb, var(--c) 70%, transparent);background:color-mix(in srgb, var(--c) 12%, transparent)}
+.rcell.hint{color:#ffd9a8}
+.rcell.done{background:color-mix(in srgb, var(--c) 22%, transparent);border-color:color-mix(in srgb, var(--c) 55%, transparent)}
+.rcell.done.key{background:color-mix(in srgb, var(--c) 45%, transparent)}
+.rcell.reveal{animation:keyGlow 1s ease forwards}
+@keyframes keyGlow{0%{transform:scale(1)}40%{transform:scale(1.18);box-shadow:0 0 26px var(--c)}
+  100%{transform:scale(1.06);background:var(--c);color:#1a0f08;box-shadow:0 0 18px var(--c)}}
+.clues{list-style:none;counter-reset:none}
+.clues li{display:flex;gap:12px;padding:10px 12px;border-radius:10px;font:300 14px/1.5 Inter;color:#d7cdea;cursor:pointer;transition:background .25s}
+.clues li b{font-weight:500;color:var(--muted);min-width:16px}
+.clues li.active{background:rgba(255,255,255,.07)}
+.clues li.done{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb, var(--c) 60%, transparent)}
+.rebus-actions{display:flex;gap:10px;margin:6px 0 22px}
+.rebus-final{display:none;text-align:center;padding:24px 0 10px}
+.rebus-final.show{display:block;animation:fadeUp 1.4s ease both}
+.rebus-final .big{font:italic 400 clamp(54px,9vw,78px)/1 'Cormorant Garamond',serif;
+  background:linear-gradient(90deg,#ffd9a8,#ff8fc7,#ffd9a8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:shine 4s linear infinite, beat 1.6s ease-in-out infinite;display:inline-block}
+.rebus-final p{margin-top:14px;font:300 15px Inter;color:var(--muted)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.06)}30%{transform:scale(1)}45%{transform:scale(1.04)}}
+
+#lightbox{position:fixed;inset:0;z-index:30;background:rgba(3,2,8,.92);display:grid;place-items:center;padding:30px;cursor:zoom-out;transition:opacity .4s}
+#lightbox img,#lightbox .ph{max-width:92vw;max-height:80vh;border-radius:10px}
+#lightbox .ph{width:min(80vw,700px);aspect-ratio:4/3;display:grid;place-items:center;color:#fff8}
+#lightbox p{margin-top:16px;text-align:center;color:var(--muted)}
+
+@media (max-width:700px){
+  #panel{top:auto;bottom:0;height:80vh;width:100vw;border-left:0;border-top:1px solid var(--line);
+    border-radius:24px 24px 0 0;transform:translateY(105%);padding:56px 22px 50px}
+  .ptitle{font-size:36px}
+  .letter{padding:30px 24px;font-size:19px}
+  .rgrid{--cs:min(42px, calc((100vw - 56px - var(--w)*5px) / (var(--w) + 0.7)));gap:4px}
+  #hint{font-size:11px;white-space:normal;text-align:center;width:90vw}
+  #planetInfo{left:12px;right:12px;bottom:12px;max-width:none}
+  #counter{top:auto;bottom:52px;right:50%;transform:translateX(50%);text-align:center}
+}
