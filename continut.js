@@ -39,13 +39,13 @@ export const SISTEME = [
   // raport (opțional) = forma cartonașului, lățime/înălțime (ex. '3/4' = vertical, '4/3' = orizontal)
   { id:'poze', nume:'Galeria noastră', sub:'Momente prinse în cadru', culoare:'#ff8fc7', brat:1, raza:40, tip:'galerie',
     continut:{ titlu:'Galeria noastră', poze:[
-      { src:'poze/01-primul-story.gif', lat:true, raport:'3/4', text:'Primul nostru story! Very cute, aveam 2 drăguțe în metrul meu pătrat.' },
-      { src:'poze/02-prima-poza.webp', text:'Prima noastră poză! (de la mine din telefon cel puțin, în acest moment când fac chestia asta nu te pot ruga să mi-o trimit, too obvious..) Da tot nu-mi dau seama la ce oră am făcut-o.' },
-      { src:'poze/03-date.webp', pozitie:'50% 30%', text:'Deja calificați, la date, ca doi îndrăgostiți!! 🥰🥰🥰' },
-      { src:'poze/04-ziua-lui-pepe.webp', pozitie:'50% 40%', text:'Ziua lui Pepe. Mi-a plăcut foarte mult floarea pe care o aveai în cap :)' },
-      { src:'poze/05-absolventa.webp', pozitie:'50% 45%', text:'Absolventa mea!! 🥰🥰🥰 M-ai făcut foarte mândru în acele zile. Very smart girl!! 😮' },
-      { src:'poze/06-two-cuties.webp', pozitie:'50% 35%', text:'AWWWHHHH!!!! Two cuties, poza mea preferată cu tine! 🥰' },
-      { src:'poze/07-mafia.webp', pozitie:'36% 50%', text:'Ciaces mafiaaaa, Al Capone, El Salvador, El Chapo și așa mai departe 😉🤟🏾' } ]}},
+      { src:'01-primul-story.gif', lat:true, raport:'3/4', text:'Primul nostru story! Very cute, aveam 2 drăguțe în metrul meu pătrat.' },
+      { src:'02-prima-poza.webp', text:'Prima noastră poză! (de la mine din telefon cel puțin, în acest moment când fac chestia asta nu te pot ruga să mi-o trimit, too obvious..) Da tot nu-mi dau seama la ce oră am făcut-o.' },
+      { src:'03-date.webp', pozitie:'50% 30%', text:'Deja calificați, la date, ca doi îndrăgostiți!! 🥰🥰🥰' },
+      { src:'04-ziua-lui-pepe.webp', pozitie:'50% 40%', text:'Ziua lui Pepe. Mi-a plăcut foarte mult floarea pe care o aveai în cap :)' },
+      { src:'05-absolventa.webp', pozitie:'50% 45%', text:'Absolventa mea!! 🥰🥰🥰 M-ai făcut foarte mândru în acele zile. Very smart girl!! 😮' },
+      { src:'06-two-cuties.webp', pozitie:'50% 35%', text:'AWWWHHHH!!!! Two cuties, poza mea preferată cu tine! 🥰' },
+      { src:'07-mafia.webp', pozitie:'36% 50%', text:'Ciaces mafiaaaa, Al Capone, El Salvador, El Chapo și așa mai departe 😉🤟🏾' } ]}},
   { id:'amintiri', nume:'Amintiri', sub:'Un an, lună cu lună', culoare:'#9fd4ff', brat:0, raza:34, tip:'cronologie',
     // titlu = perioada (apare mare); data (opțional) = o etichetă mică deasupra
     continut:{ titlu:'Anul nostru', momente:[
