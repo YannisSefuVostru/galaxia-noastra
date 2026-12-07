@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#04030a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
 
 <!-- Spune browserului de unde să ia biblioteca Three.js (motorul 3D) -->
 <script type="importmap">
@@ -87,6 +87,6 @@
     window.addEventListener('error', function(e){ if (!started && /three|module|import/i.test(String(e.message || ''))) window.__galaxieFatal('load'); });
   })();
 </script>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="main.js"></script>
 </body>
 </html>
