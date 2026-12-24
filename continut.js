@@ -60,8 +60,10 @@ export const SISTEME = [
       { titlu:'Decembrie 2026', text:'Ne întoarcem de unde am plecat (oficial). HAPPY 1 YEAR ANNIVERSARY, BABY!!!!! <3 Te iubesc din tot sufletul meu, am făcut-o un an și o voi face în continuare. I love you to the moon & back <3' } ]}},
   { id:'scrisoare', nume:'Scrisoarea', sub:'Pentru tine', culoare:'#ffe08a', brat:2, raza:47, tip:'scrisoare',
     continut:{ catre:'Draga mea,', paragrafe:[
-      'Aici vine scrisoarea ta. Scrie-o cu cuvintele tale — e partea pe care o va reciti cel mai des.',
-      'Fiecare text din listă e un paragraf.' ], semnatura:'Al tău, mereu' }},
+      'Nici nu știu de unde să încep. Încerc să scriu această scrisoare scurt și la obiect, să-mi rezum gândurile așa cum pot. Vreau în primul rând să îți mulțumesc pentru acest an minunat pe care mi l-ai oferit. În acest an m-am schimbat mai mult decât în ceilalți 16 ani de viață ai mei, și într-un sens bun, iar persoana care m-a ajutat să evoluez ești chiar tu. DATORITĂ ție, oricât de corny ar suna, am ajuns un om mai bun și m-am dezlipit de niște oameni care probabil mi-ar fi făcut rău, nu în sensul că m-ar fi ars, ci în sensul că nu mă ajutau să evoluez, doar mă făceau să stagnez într-un punct prost.',
+      'Toate lucrurile rele care mi s-au întâmplat de-a lungul anului nu le-am cărat singur. Îți mulțumesc pentru asta.', 'După fiecare ceartă, te înțelegeam puțin mai bine și parcă ne clădeam în jurul nostru niște ziduri din ce în ce mai puternice. Cu bune bune și rele rele, m-ai făcut să simt niște emoții, să trăiesc niște experiențe și să am niște gânduri pe care nu le-am mai avut până acum cu o altă persoană, și cred că asta este ceva foarte frumos.',
+      'Ești persoana mea preferată, și asta din mai multe motive: frumusețea ta, personalitatea ta, felul în care uneori mă faci să mă simt ca un copil, fluturii pe care mi-i pui în stomac, momentele de liniște în care ne auzim respirația unul celuilalt, momentele în care râdem efectiv ca doi idioți. Îmi faci zilele mai bune. Ești motivul principal pentru care creierul îmi produce dopamină și oxitocină. Inima îmi pompează sânge pentru a te iubi.',
+      'Te iubesc din tot sufletul, cu fiecare gând, emoție și sentiment trăit, cu fiecare litru de sânge pompat în corpul meu.'], semnatura:'Yannis' }},
   // planete: tipurile alese de mână; „iubire" = planeta roz cu un continent în formă de inimă
   { id:'motive', nume:'De ce te iubesc', sub:'Apasă pe fiecare stea', culoare:'#c9a2ff', brat:1, raza:53, tip:'motive',
     planete:['cristal','iubire','terra','gaz'],
