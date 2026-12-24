@@ -218,3 +218,4 @@ button{font:inherit;color:inherit}
   #planetInfo{left:12px;right:12px;bottom:12px;max-width:none}
   #counter{top:auto;bottom:52px;right:50%;transform:translateX(50%);text-align:center}
 }
+#anivMsg{font-variant-numeric:lining-nums;text-wrap:balance}
